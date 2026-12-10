@@ -1,13 +1,13 @@
 # DIETGAR
 
-App personal de dieta y entrenamiento. Una sola página (`index.html`), sin dependencias.
+App personal de dieta y entrenamiento. Una sola página (`index.html`), sin servidor ni dependencias.
 
-## Publicarla (GitHub Pages)
-1. Sube `index.html` a la raíz de este repositorio.
-2. Ve a **Settings → Pages**, elige la rama `main` y la carpeta `/ (root)`.
-3. En un minuto tendrás la web en `https://TU_USUARIO.github.io/NOMBRE_DEL_REPO/`.
+Web: https://funkshott.github.io/DIETGAR/ (se publica sola al actualizar la rama `main`).
 
-## Notas
-- Esta versión guarda los datos en el navegador de cada dispositivo (no se sincronizan entre móvil y ordenador).
-- Foto, voz, Coach con Claude y sincronización en la nube solo funcionan en la versión alojada en Claude.
-- Para pasar datos de una versión a otra: **Plan → Copia de seguridad** (descargar y restaurar).
+## Secciones
+Inicio · Dieta · Entreno · Progreso · Coach. Perfil y ajustes desde el avatar.
+
+## Datos
+- Se guardan en el navegador de cada dispositivo (localStorage, clave `dietaGym`, con copia en IndexedDB). No cambiar la clave: se perderían los datos.
+- No se sincronizan entre móvil y ordenador. Para pasarlos: **Plan → Copia de seguridad** (descargar y restaurar).
+- La búsqueda online y el código de barras usan Open Food Facts.
