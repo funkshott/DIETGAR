@@ -40,7 +40,6 @@ nav{position:fixed;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-a
 nav button{flex:1;max-width:110px;font-size:.7rem;padding:7px 2px;box-shadow:none}
 nav button.on{background:linear-gradient(135deg,rgba(247,232,189,.92),rgba(190,150,60,.88));color:#1b1405;border-color:rgba(255,235,170,.6);font-weight:600}
 .tab{display:none}.tab.on{display:block}
-.out{white-space:pre-wrap;margin-top:10px}
 .adv{padding:10px 11px;border-radius:13px;margin-top:8px;border:1px solid var(--bd);border-left-width:4px;background:rgba(255,255,255,.03)}
 .adv.ok{border-left-color:#7ee0a4}.adv.w{border-left-color:#f0b36a}.adv.b{border-left-color:#ef6b6b}.adv.i{border-left-color:var(--gold)}
 .sets{display:grid;grid-template-columns:28px 1fr 1fr 26px;gap:6px;align-items:center;margin-top:6px}
@@ -51,7 +50,6 @@ nav button.on{background:linear-gradient(135deg,rgba(247,232,189,.92),rgba(190,1
 .av{width:40px;height:40px;border-radius:50%;padding:0;overflow:hidden;display:grid;place-items:center;font-weight:600;color:#1b1405;background:linear-gradient(135deg,#f7e8bd,#c9a24c);border:1px solid rgba(255,235,170,.6)}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .avl{width:96px;height:96px;font-size:2.2rem;font-family:"Cormorant Garamond",Georgia,serif}
-.sm{width:34px;height:34px;border-radius:50%;object-fit:cover}
 #ob{position:fixed;inset:0;z-index:20;background:rgba(3,3,3,.97);backdrop-filter:blur(10px);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));display:none}
 #ob.on{display:block}#ob .in{max-width:520px;margin:0 auto}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center}.kv b{font-size:1.1rem;display:block}
@@ -61,7 +59,7 @@ nav button.on{background:linear-gradient(135deg,rgba(247,232,189,.92),rgba(190,1
 </head>
 <body>
 <main>
-  <div class="row sp"><h1>🏋️ DIETGAR</h1><div class="row"><span class="tag" id="sync">📴 Local</span><button class="av" id="avBtn" data-a="goperfil" aria-label="Perfil"></button></div></div><div id="usebar" style="margin-bottom:2px"></div>
+  <div class="row sp"><h1>🏋️ DIETGAR</h1><div class="row"><button class="av" id="avBtn" data-a="goperfil" aria-label="Perfil"></button></div></div><div id="usebar" style="margin-bottom:2px"></div>
 
   <!-- HOY -->
   <section class="tab on" id="t-hoy">
@@ -73,13 +71,7 @@ nav button.on{background:linear-gradient(135deg,rgba(247,232,189,.92),rgba(190,1
     <div class="card"><strong>💊 Suplementos de hoy</strong><div class="row wrap" id="supl" style="margin-top:10px"></div></div>
     <div class="card">
       <strong>➕ Añadir comida</strong>
-      <div class="row wrap" style="margin:10px 0">
-        <button class="ai" id="photoBtn">📸 Foto</button><button class="ai" id="micBtn">🎤 Voz</button>
-        <input type="file" id="photo" accept="image/*" capture="environment" hidden>
-      </div>
-      <textarea id="desc" rows="2" placeholder="Ej: “Comí 200 g de pechuga de pollo y 100 g de arroz”"></textarea>
-      <button class="ai" id="analyze" style="width:100%;margin-top:8px">✨ Analizar con Claude</button>
-      <div class="tag" id="aistat" style="margin-top:6px"></div>
+      <div class="tag" id="aistat" style="margin-top:10px"></div>
       <div class="g2" style="margin-top:10px"><div><label>Nombre</label><input id="n"></div><div><label>Comida del día</label><select id="slot"></select></div></div>
       <div class="grid" style="margin-top:8px">
         <div><label>Kcal</label><input id="k" type="number" inputmode="decimal"></div><div><label>Prot (g)</label><input id="p" type="number" inputmode="decimal"></div>
@@ -116,18 +108,6 @@ nav button.on{background:linear-gradient(135deg,rgba(247,232,189,.92),rgba(190,1
   <!-- COACH -->
   <section class="tab" id="t-coach">
     <div class="card"><strong>🧠 Asesor</strong><div class="mut">Revisa tu día, tu rutina y tu peso, y te dice qué corregir.</div><div id="adv"></div></div>
-    <div class="card"><strong>✨ Análisis con Claude</strong>
-      <div class="row wrap" style="margin-top:8px"><button class="ai" data-a="aiRt">Analizar mi rutina</button><button class="ai" data-a="aiDay">Consejos de hoy</button><button class="ai" data-a="aiIdea">Ideas para lo que me falta</button></div>
-      <div class="out" id="aiOut"></div></div>
-  </section>
-
-  <section class="tab" id="t-amigos">
-    <div class="card"><strong>👥 Amigos</strong><div class="mut">Comparte tu progreso (rachas, entrenos y objetivo del día) y mira el de tus amigos. No se comparte tu peso ni tus comidas.</div>
-      <div style="margin-top:10px"><label>Mi código (pásaselo a tu amigo)</label><div class="row"><input id="mycode" readonly><button data-a="copy">📋</button></div></div>
-      <div class="row" style="margin-top:10px"><button class="chip" id="shareBtn" data-a="share"></button></div></div>
-    <div class="card"><strong>➕ Añadir amigo</strong><div class="row" style="margin-top:8px"><input id="fcode" placeholder="Código de tu amigo"><button class="pri" data-a="fadd">Añadir</button></div>
-      <div class="tag" style="margin-top:6px">Tu amigo debe abrir esta misma app: compárteles el enlace con el botón Compartir de Claude e invítales como colaboradores.</div></div>
-    <div class="card"><strong>🏆 Su progreso</strong><div id="fbox"></div></div>
   </section>
 
   <section class="tab" id="t-perfil">
@@ -146,7 +126,6 @@ nav button.on{background:linear-gradient(135deg,rgba(247,232,189,.92),rgba(190,1
       <div class="g2" style="margin-top:8px"><div><label>Meta de agua (ml)</label><input type="number" data-c="prof" data-f="water"></div>
         <div><label>Día de pesaje</label><select data-c="prof" data-f="wday"><option value="0">Lunes</option><option value="1">Martes</option><option value="2">Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option><option value="6">Domingo</option></select></div></div>
       <div class="mut" id="tdee" style="margin-top:8px"></div><div class="tag" id="profst"></div></div>
-    <div class="card"><strong>💾 Estado del guardado</strong><div id="diag" class="mut" style="margin-top:6px"></div><button data-a="retry" style="margin-top:8px">🔄 Reintentar</button></div>
     <div class="card"><strong>📖 Ayuda</strong><div class="row wrap" style="margin-top:8px"><button data-a="guide">Cómo funciona DIETGAR</button><button data-a="ics">📅 Recordatorio de pesaje</button><button class="pri" data-a="wiz">🧮 Recalcular mi dieta</button></div></div>
   </section>
 
@@ -158,16 +137,15 @@ nav button.on{background:linear-gradient(135deg,rgba(247,232,189,.92),rgba(190,1
     <div class="card"><strong>💊 Mis suplementos</strong><div id="supman"></div>
       <div class="row" style="margin-top:8px"><input id="supn" placeholder="Nuevo (ej. Vitamina D)"><button data-a="supadd">➕</button></div></div>
     <div class="card"><strong>🛒 Lista de la compra</strong>
-      <div class="row" style="margin:8px 0"><button class="ai" data-a="shopai" style="flex:1">✨ Generar con Claude desde mis favoritos</button></div>
-      <div class="tag" id="shopst"></div><div id="shop"></div>
+      <div id="shop" style="margin-top:6px"></div>
       <div class="row" style="margin-top:8px"><input id="shopn" placeholder="Añadir producto"><button data-a="shopadd">➕</button></div></div>
-    <div class="card"><strong>💾 Copia de seguridad</strong><div class="mut">Tus datos se guardan en la nube y en este dispositivo. Aquí puedes descargar o restaurar una copia.</div><div class="row wrap" style="margin-top:8px"><button data-a="bak">⬇️ Descargar copia</button><button data-a="rst">⬆️ Restaurar</button><input type="file" id="rfile" accept="application/json,.json" hidden></div><div class="tag" id="bakst"></div></div>
+    <div class="card"><strong>💾 Copia de seguridad</strong><div class="mut">Tus datos se guardan en este navegador. Descarga una copia de vez en cuando.</div><div class="row wrap" style="margin-top:8px"><button data-a="bak">⬇️ Descargar copia</button><button data-a="rst">⬆️ Restaurar</button><input type="file" id="rfile" accept="application/json,.json" hidden></div><div class="tag" id="bakst"></div></div>
   </section>
 </main>
 
 <div id="toast"></div><div id="ob"><div class="in" id="obc"></div></div>
 <nav>
-  <button class="on" data-t="hoy">📅<br>Hoy</button><button data-t="ent">🏋️<br>Entreno</button><button data-t="prog">📈<br>Progreso</button><button data-t="coach">🧠<br>Coach</button><button data-t="amigos">👥<br>Amigos</button><button data-t="plan">⚙️<br>Plan</button>
+  <button class="on" data-t="hoy">📅<br>Hoy</button><button data-t="ent">🏋️<br>Entreno</button><button data-t="prog">📈<br>Progreso</button><button data-t="coach">🧠<br>Coach</button><button data-t="plan">⚙️<br>Plan</button>
 </nav>
 
 <script>
@@ -175,24 +153,25 @@ const KEY="dietaGym",DN=["L","M","X","J","V","S","D"],SL=["🥐 Desayuno","🥪 
 const OBJ={"💪 Volumen":[25,50,25],"⚖️ Mantener":[30,40,30],"🔥 Definición":[35,35,30]};
 const ex=(n,s,m)=>({n,s,m});
 let S={v:3,days:{},plan:[{n:"Días de entreno",d:[0,1,2,3],k:2900,p:170,c:375,f:80,sl:[20,15,25,18,22]},{n:"Fin de semana",d:[4,5,6],k:2600,p:170,c:285,f:80,sl:[22,18,25,15,20]}],
- prof:{sex:"m",age:"",h:"",w:"",act:"1.55",goal:"vol",water:2500},wlog:{},water:{},friends:[],share:false,use:[],ob:false,wnote:{},fat:{},plog:[],sup:["Creatina","Proteína whey","Omega-3"],supLog:{},fav:[],shop:[],log:{},
+ prof:{sex:"m",age:"",h:"",w:"",act:"1.55",goal:"vol",water:2500},wlog:{},water:{},use:[],ob:false,wnote:{},fat:{},plog:[],sup:["Creatina","Proteína whey","Omega-3"],supLog:{},fav:[],shop:[],log:{},
  rt:[{n:"Torso A",dow:0,ex:[ex("Curl Bayesian en polea",3,"Bíceps"),ex("Press de pecho en máquina",3,"Pecho"),ex("Jalón al pecho",3,"Espalda"),ex("Remo agarre neutro",2,"Espalda"),ex("Elevaciones laterales en polea",3,"Hombro"),ex("Extensión de tríceps katana",2,"Tríceps"),ex("Curl martillo",2,"Bíceps")]},
  {n:"Pierna A",dow:1,ex:[ex("Extensión de rodilla",2,"Cuádriceps"),ex("Peso muerto rumano con mancuerna",3,"Femoral"),ex("Sentadilla Jaca",3,"Cuádriceps"),ex("Aducción de cadera",2,"Aductores"),ex("Elevaciones de talones",3,"Gemelo"),ex("Rueda abdominal",2,"Abdomen")]},
  {n:"Torso B",dow:2,ex:[ex("Curl Bayesian en polea",3,"Bíceps"),ex("Press de hombros con mancuerna",3,"Hombro"),ex("Jalón agarre neutro",3,"Espalda"),ex("Aperturas Pec Deck",2,"Pecho"),ex("Remo unilateral neutro",2,"Espalda"),ex("Elevaciones laterales con mancuerna",2,"Hombro"),ex("Extensión de tríceps unilateral",2,"Tríceps")]},
  {n:"Pierna B",dow:3,ex:[ex("Curl femoral sentado",3,"Femoral"),ex("Hip Thrust",3,"Glúteo"),ex("Extensión de rodilla",2,"Cuádriceps"),ex("Abducción de cadera",2,"Glúteo"),ex("Elevaciones de talones",2,"Gemelo"),ex("Crunch en polea",2,"Abdomen")]}]};
 const DEF=JSON.stringify(S),isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
 function norm(r){const d=JSON.parse(DEF);if(!isO(r))return d;const o={...d,...r,v:3};o.prof={...d.prof,...(isO(r.prof)?r.prof:{})};
- ["days","wlog","water","wnote","fat","supLog","log"].forEach(k=>{if(!isO(o[k]))o[k]={}});["friends","use","plog","sup","fav","shop"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=d[k]});
+ ["days","wlog","water","wnote","fat","supLog","log"].forEach(k=>{if(!isO(o[k]))o[k]={}});["use","plog","sup","fav","shop"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=d[k]});
  o.plan=(Array.isArray(o.plan)&&o.plan.length?o.plan:d.plan).map(p=>({...p,d:Array.isArray(p.d)?p.d:[],sl:Array.isArray(p.sl)&&p.sl.length===5?p.sl:[20,15,25,18,22]}));
- o.rt=Array.isArray(o.rt)?o.rt.map(x=>({...x,ex:Array.isArray(x.ex)?x.ex:[]})):d.rt;o.share=!!o.share;o.ob=!!o.ob;return o}
+ o.rt=Array.isArray(o.rt)?o.rt.map(x=>({...x,ex:Array.isArray(x.ex)?x.ex:[]})):d.rt;o.ob=!!o.ob;return o}
 try{S=norm(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+try{localStorage.removeItem(KEY+"M");localStorage.removeItem(KEY+"S")}catch(e){}
 const $=id=>document.getElementById(id);
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const num=v=>Math.max(0,Math.round((parseFloat(v)||0)*10)/10);
 let day=iso(new Date()),rtI=null,edit=false;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}markDirty()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("⚠️ No se pudo guardar en este navegador")}};
 const wd=s=>(new Date(s+"T12:00:00").getDay()+6)%7;
 const planOf=s=>S.plan.find(p=>p.d.includes(wd(s)))||S.plan[0];
 const items=()=>S.days[day]||(S.days[day]=[]);
@@ -217,7 +196,7 @@ function render(){
   $("favs").innerHTML=S.fav.map((f,i)=>`<button class="chip" data-a="fav" data-v="${i}">⭐ ${esc(f.n)}</button>`).join("");
   $("list").innerHTML=SL.map((s,si)=>{const li=it.map((x,i)=>({x,i})).filter(o=>(o.x.m??2)===si),st=sum(li.map(o=>o.x)),tg=Math.round(pl.k*(pl.sl[si]||0)/100);
     return `<div style="margin-top:10px"><div class="row sp"><b>${s}</b><span class="mut">${Math.round(st.k)} / ${tg} kcal · P ${Math.round(st.p)} g</span></div><div class="bar"><i style="width:${tg?Math.min(100,st.k/tg*100):0}%;background:var(--k)"></i></div>${li.map(o=>`<div class="item"><div><div>${esc(o.x.n)}</div><div class="mut">${Math.round(o.x.k)} kcal · P ${o.x.p} · C ${o.x.c} · G ${o.x.f}</div></div><button data-a="del" data-v="${o.i}" aria-label="Borrar">✕</button></div>`).join("")}</div>`}).join("");
-  renderRt();renderProg();renderAdv();renderUse();renderAv();renderPerfil();renderBanner();renderRecents();renderDiag();
+  renderRt();renderProg();renderAdv();renderUse();renderAv();renderPerfil();renderBanner();renderRecents();
 }
 
 /* ---------- ENTRENO ---------- */
@@ -294,7 +273,7 @@ let tI=null,tEnd=0;
 function tick(){const s=Math.max(0,Math.round((tEnd-Date.now())/1000));$("tm").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(!s){clearInterval(tI);tI=null;if(tEnd){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}$("tm").textContent="¡Ya! 💪";tEnd=0}}}
 document.addEventListener("click",e=>{
   const b=e.target.closest("button,input[type=checkbox]");if(!b)return;
-  if(b.dataset.t){document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("t-"+b.dataset.t).classList.add("on");scrollTo(0,0);render();renderPlan();renderFriends();return}
+  if(b.dataset.t){document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("t-"+b.dataset.t).classList.add("on");scrollTo(0,0);render();renderPlan();return}
   const a=b.dataset.a,v=b.dataset.v;
   if(b.dataset.day!==undefined){const p=S.plan[+b.closest("[data-i]").dataset.i],x=+b.dataset.day;S.plan.forEach(q=>q.d=q.d.filter(z=>z!==x));p.d.push(x);save();renderPlan();render();return}
   if(b.dataset.obj){const p=S.plan[+b.closest("[data-i]").dataset.i],o=OBJ[b.dataset.obj];p.p=Math.round(p.k*o[0]/400);p.c=Math.round(p.k*o[1]/400);p.f=Math.round(p.k*o[2]/900);save();renderPlan();render();return}
@@ -304,7 +283,7 @@ document.addEventListener("click",e=>{
    w:()=>{S.water[day]=Math.max(0,(S.water[day]||0)+ +v)},
    sup:()=>{const l=S.supLog[day]||(S.supLog[day]=[]),i=l.indexOf(v);i<0?l.push(v):l.splice(i,1)},
    del:()=>{const L=items(),i=+v,x=L.splice(i,1)[0];toast("Comida eliminada",()=>{L.splice(i,0,x);save();render()})},
-   add:()=>{const n=$("n").value.trim();if(!n){$("n").focus();return}items().push({n,k:num($("k").value),p:num($("p").value),c:num($("c").value),f:num($("f").value),m:+$("slot").value});["n","k","p","c","f","desc"].forEach(i=>$(i).value="");$("aistat").textContent=""},
+   add:()=>{const n=$("n").value.trim();if(!n){$("n").focus();return}items().push({n,k:num($("k").value),p:num($("p").value),c:num($("c").value),f:num($("f").value),m:+$("slot").value});["n","k","p","c","f"].forEach(i=>$(i).value="");$("aistat").textContent=""},
    favsave:()=>{const n=$("n").value.trim();if(!n)return;S.fav=S.fav.filter(f=>f.n!==n);S.fav.push({n,k:num($("k").value),p:num($("p").value),c:num($("c").value),f:num($("f").value)});$("aistat").textContent="⭐ Guardado en favoritos"},
    fav:()=>{const f=S.fav[+v];items().push({...f,m:+$("slot").value})},
    rd:()=>{rtI=+v},edit:()=>{edit=!edit},
@@ -319,11 +298,11 @@ document.addEventListener("click",e=>{
    fat:()=>{S.fat[day]=S.fat[day]===+v?0:+v},
    fixc:()=>{const p=S.plan[+b.closest("[data-i]").dataset.i];p.c=Math.max(0,Math.round((p.k-p.p*4-p.f*9)/4));planLog(`${p.n}: carbohidratos ajustados a ${p.c} g`,p.n)},
    ics:()=>{ics();return 1},
-   skip:()=>{ready();checkOb();return 1},retry:()=>{try{location.reload()}catch(e){}return 1},gowt:()=>{goTab("prog");return 1},goperfil:()=>{goTab("perfil");return 1},wiz:()=>{wiz(1,false);return 1},guide:()=>{wiz(0,false);return 1},photo:()=>{$("pfile").click();return 1},pdel:()=>{delete S.prof.photo},wnext:()=>{wstep(1);return 1},wback:()=>{wstep(-1);return 1},wgoal:()=>{W.d.goal=v;wrender();return 1},wuse:()=>{wapply(false);return 1},wkeep:()=>{wapply(true);return 1},wclose:()=>{W=null;$("ob").classList.remove("on");return 1},
+   gowt:()=>{goTab("prog");return 1},goperfil:()=>{goTab("perfil");return 1},wiz:()=>{wiz(1,false);return 1},guide:()=>{wiz(0,false);return 1},photo:()=>{$("pfile").click();return 1},pdel:()=>{delete S.prof.photo},wnext:()=>{wstep(1);return 1},wback:()=>{wstep(-1);return 1},wgoal:()=>{W.d.goal=v;wrender();return 1},wuse:()=>{wapply(false);return 1},wkeep:()=>{wapply(true);return 1},wclose:()=>{W=null;$("ob").classList.remove("on");return 1},
    supadd:()=>{const n=$("supn").value.trim();if(n&&!S.sup.includes(n))S.sup.push(n);$("supn").value=""},supdel:()=>S.sup.splice(+v,1),
    shopadd:()=>{const n=$("shopn").value.trim();if(n)S.shop.push({t:n,d:0});$("shopn").value=""},shopdel:()=>S.shop.splice(+v,1),shopt:()=>{S.shop[+v].d=b.checked?1:0},
-   shopai:()=>ai("shop"),share:()=>{S.share=!S.share},fadd:()=>{const c=$("fcode").value.trim();if(c&&c!==UID&&!S.friends.includes(c))S.friends.push(c);$("fcode").value=""},fdel:()=>S.friends.splice(+v,1),copy:()=>{try{navigator.clipboard.writeText(UID||"")}catch(e){}b.textContent="✅";return 1},bak:()=>{backup();return 1},rst:()=>{$("rfile").click();return 1},aiRt:()=>ai("rt"),aiDay:()=>ai("day"),aiIdea:()=>ai("idea")};
-  if(!A[a])return;const r=A[a]();if(r===1)return;save();render();renderPlan();renderFriends();
+   bak:()=>{backup();return 1},rst:()=>{$("rfile").click();return 1}};
+  if(!A[a])return;const r=A[a]();if(r===1)return;save();render();renderPlan();
 });
 document.addEventListener("change",e=>{
   const t=e.target,c=t.dataset.c;
@@ -337,93 +316,21 @@ document.addEventListener("change",e=>{
 });
 function shift(n){const d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n);day=iso(d);rtI=null}
 
-/* ---------- CLAUDE ---------- */
-let sample=null,dict=null,photo=null;
-(async()=>{try{sample=await claude.use("sample")}catch(e){}
- try{dict=await claude.use("dictation")}catch(e){}
- if(!dict)$("micBtn").hidden=true;else{dict.onFinal(({text})=>{$("desc").value=($("desc").value+" "+text).trim()});dict.onState(({state})=>{$("micBtn").textContent=state==="listening"?"🔴 Escuchando…":"🎤 Voz"})}
- let img=false;try{img=sample&&(await sample.limits()).images}catch(e){}
- if(!img)$("photoBtn").hidden=true;if(!sample)document.querySelectorAll(".ai").forEach(b=>b.hidden=true)})();
-const err=e=>e&&e.code==="not_granted"?"Has denegado el permiso de Claude.":"No se pudo completar. Inténtalo otra vez.";
-$("photoBtn").onclick=()=>$("photo").click();
-$("photo").onchange=e=>{photo=e.target.files[0]||null;$("aistat").textContent=photo?"📷 Foto lista. Pulsa Analizar.":""};
-$("micBtn").onclick=async()=>{try{await dict.start()}catch(e){$("aistat").textContent="No se pudo usar el micrófono."}};
-$("analyze").onclick=async()=>{const d=$("desc").value.trim();if(!d&&!photo){$("aistat").textContent="Escribe, dicta o sube una foto.";return}$("aistat").textContent="⏳ Calculando macros…";
- try{const r=await sample.json(`Eres nutricionista deportivo. Estima las calorías y macros de TODA la comida indicada (suma las cantidades). Usa valores de tablas estándar (BEDCA/USDA); si no se indica si es crudo o cocinado, asume el estado más habitual y dilo en la nota. ${d?"Descripción: "+d:"Mira la foto."} Responde SOLO con JSON: {"n":"nombre corto","k":kcal,"p":proteína_g,"c":carbohidratos_g,"f":grasa_g,"nota":"supuestos en una frase"}`,{images:photo?[photo]:undefined,cache:false});
-  $("n").value=r.n||d.slice(0,40);$("k").value=Math.round(r.k);$("p").value=Math.round(r.p);$("c").value=Math.round(r.c);$("f").value=Math.round(r.f);$("aistat").textContent="✅ Revisa y pulsa Añadir. "+(r.nota||"");photo=null;$("photo").value=""}catch(e){$("aistat").textContent=err(e)}};
-const RULE="Eres un entrenador y nutricionista deportivo riguroso. Basa todo en evidencia científica y consensos (ISSN, meta-análisis). No cites autores ni estudios. Si algo es incierto o depende de la persona, dilo. No inventes cifras. Responde en español, directo, sin introducción.";
-function ai(k){const pl=planOf(day),t=tot(),pr=S.prof,v=volume(),out=$(k==="shop"?"shopst":"aiOut");
- const rt=S.rt.map(r=>`${r.n}: ${r.ex.map(e=>`${e.n} ${e.s}x (${e.m})`).join(", ")}`).join("\n"),perfil=`Peso ${wt()||"?"} kg, altura ${pr.h||"?"} cm, edad ${pr.age||"?"}, objetivo ${pr.goal}.`;
- const P={rt:`${RULE}\n${perfil}\nRutina (lunes a jueves, 4 días seguidos, gimnasio a las 20:00, prioridad bíceps este mes, RIR 1 en básicos y fallo solo en la última serie de aislamientos):\n${rt}\nSeries directas semanales por músculo: ${JSON.stringify(v)}.\nEvalúa: volumen por músculo frente a la evidencia, frecuencia, orden y selección de ejercicios, fatiga acumulada de 4 días seguidos y qué cambiarías (concreto). Marca qué es sólido y qué es opinión.`,
-  day:`${RULE}\n${perfil}\nObjetivo de hoy (${pl.n}): ${pl.k} kcal, P${pl.p} C${pl.c} G${pl.f}. Llevo ${Math.round(t.k)} kcal, P${Math.round(t.p)} C${Math.round(t.c)} G${Math.round(t.f)}. Comidas: ${items().map(i=>i.n).join(", ")||"ninguna"}. Suplementos tomados: ${(S.supLog[day]||[]).join(", ")||"ninguno"}. Agua: ${S.water[day]||0} ml. Da 4 consejos breves y accionables para el resto del día.`,
-  idea:`${RULE}\nMe faltan ${Math.max(0,Math.round(pl.k-t.k))} kcal, ${Math.max(0,Math.round(pl.p-t.p))} g proteína, ${Math.max(0,Math.round(pl.c-t.c))} g carbohidratos y ${Math.max(0,Math.round(pl.f-t.f))} g grasa. Propón 3 comidas sencillas (<15 min, ingredientes de supermercado en España) con cantidades y macros aproximados.`,
-  shop:`Genera una lista de la compra semanal para España con los ingredientes de estas comidas favoritas: ${S.fav.map(f=>f.n).join("; ")||"(no hay favoritos: propón una lista básica de despensa para una dieta de 2900 kcal con 170 g de proteína)"}. Responde SOLO con un array JSON de strings con cantidad aproximada, ej. ["Pechuga de pollo 1,5 kg"].`}[k];
- out.textContent="⏳ Pensando…";
- if(k==="shop")return sample.json(P,{cache:false}).then(r=>{r.forEach(t=>S.shop.push({t:String(t),d:0}));save();renderPlan();out.textContent="🛒 Lista generada en ⚙️ Plan."}).catch(e=>out.textContent=err(e));
- sample(P,{cache:false,onText:({text})=>{out.textContent=text}}).catch(e=>out.textContent=err(e))}
 /* ---------- RACHAS ---------- */
 const useStreak=()=>{const u=new Set(S.use);let n=0;const d=new Date();if(!u.has(iso(d)))d.setDate(d.getDate()-1);while(u.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n};
 const rangeStreak=()=>{let n=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);const s=iso(d),r=sum(S.days[s]||[]).k/(planOf(s).k||1);if(r>=.9&&r<=1.1)n++;else if(i>0)break}return n};
 const trainings7=()=>{let n=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const L=S.log[iso(d)];if(L&&Object.values(L).some(a=>a.some(x=>x&&(x[0]||x[1]))))n++}return n};
 function renderUse(){const n=useStreak();$("usebar").innerHTML=`${S.prof.name?`<span class="mut">Hola, ${esc(S.prof.name.split(" ")[0])} · </span>`:""}<span class="pill">🔥 ${n} día${n===1?"":"s"} seguidos usando la app</span>`}
 
-/* ---------- SINCRONIZACIÓN ---------- */
-const META=KEY+"M",E=()=>({days:{},water:{},supLog:{},log:{}}),cs=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
-let DB=null,UID=null,dirty={},lastS={},pushT=null,lastPub="",pubOn=false,FR={},fSubs={},synced=false;
-try{dirty=JSON.parse(localStorage.getItem(META)||"{}")}catch(e){}
-try{synced=localStorage.getItem(KEY+"S")==="1"}catch(e){}
-const setSt=t=>{$("sync").textContent=t};
-function parts(){const P={core:{plan:S.plan,prof:S.prof,wlog:S.wlog,sup:S.sup,fav:S.fav,shop:S.shop,rt:S.rt,friends:S.friends,share:S.share,use:S.use.slice(-120),ob:!!S.ob,wnote:S.wnote,fat:S.fat,plog:S.plog}};
- ["days","water","supLog","log"].forEach(k=>{for(const d in S[k]){const v=S[k][d];if(!v||(typeof v==="object"&&!Object.keys(v).length))continue;const m="m-"+d.slice(0,7);(P[m]=P[m]||E())[k][d]=v}});
- Object.keys(lastS).forEach(id=>{if(!P[id])P[id]=E()});return P}
-function markDirty(){if(!syncReady)return;const P=parts();let ch=false;for(const id in P)if(cs(P[id])!==lastS[id]){dirty[id]=1;ch=true}
- try{localStorage.setItem(META,JSON.stringify(dirty))}catch(e){}
- if(ch&&DB&&UID){setSt("⏳ Guardando…");clearTimeout(pushT);pushT=setTimeout(push,700)}}
-async function push(){if(!DB||!UID)return;const P=parts(),col=DB.collection("data/users/"+UID);
- for(const id in P){const s=cs(P[id]);if(s===lastS[id])continue;
-  try{await col.doc(id).set({...P[id],u:Date.now()});lastS[id]=s;delete dirty[id]}catch(e){setSt("⚠️ Sin sincronizar, se reintentará");return}}
- try{localStorage.setItem(META,JSON.stringify(dirty));localStorage.setItem(KEY+"S","1");synced=true}catch(e){}
- await pushPub();setSt("☁️ Sincronizado")}
-async function pushPub(){if(!DB||!UID)return;const ref=DB.doc("pub/"+UID);
- if(!S.share){if(pubOn||lastPub){try{await ref.delete()}catch(e){}pubOn=false;lastPub=""}return}
- const td=iso(new Date()),t=sum(S.days[td]||[]),pl=planOf(td),o={d:td,kp:Math.round(t.k/pl.k*100),pp:Math.round(t.p),pg:pl.p,tr:trainings7(),us:useStreak(),rg:rangeStreak(),pd:Array.from({length:7},(_,i)=>proOK(addD(td,-i))).filter(Boolean).length,n:String(S.prof.user||S.prof.name||"").slice(0,30),ph:(okPh(S.prof.photo)&&S.prof.photo.length<30000)?S.prof.photo:""},s=cs(o);
- if(s===lastPub)return;try{await ref.set({...o,u:Date.now()});lastPub=s;pubOn=true}catch(e){}}
-function applyDoc(id,d){if(id==="core"){["plan","prof","wlog","sup","fav","shop","rt","friends","share","use","ob","wnote","fat","plog"].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]})}
- else if(id.startsWith("m-")){const m=id.slice(2);["days","water","supLog","log"].forEach(k=>{for(const dd in S[k])if(dd.startsWith(m))delete S[k][dd];Object.assign(S[k],d[k]||{})})}
- S.friends=S.friends||[];S.use=S.use||[]}
-function mergeIn(id,r){const L=parts()[id];if(!L)return r;
- if(id==="core"){const o={...r};o.wlog={...L.wlog,...r.wlog};o.sup=[...new Set([...(r.sup||[]),...L.sup])];o.use=[...new Set([...(r.use||[]),...L.use])].sort();o.ob=r.ob||L.ob;o.wnote={...L.wnote,...r.wnote};o.fat={...L.fat,...r.fat};o.plog=(r.plog&&r.plog.length)?r.plog:L.plog;
-  o.fav=[...(r.fav||[])];L.fav.forEach(f=>{if(!o.fav.some(x=>x.n===f.n))o.fav.push(f)});o.shop=[...(r.shop||[])];L.shop.forEach(f=>{if(!o.shop.some(x=>x.t===f.t))o.shop.push(f)});return o}
- const o={};["days","water","supLog","log"].forEach(k=>o[k]={...L[k],...(r[k]||{})});return o}
-function softRender(n=0){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&n<10)return setTimeout(()=>softRender(n+1),1500);render();renderPlan();renderFriends()}
-function startSync(){const col=DB.collection("data/users/"+UID);let first=true;const pristine0=!S.ob&&!profOK()&&!Object.keys(S.wlog).length&&!Object.keys(S.days).some(k=>(S.days[k]||[]).length);if(pristine0)dirty={};
- const tmo=setTimeout(()=>{if(first){setSt("📴 Conexión lenta…");if(loadOn)$("obc").innerHTML='<div class="card" style="text-align:center;margin-top:26vh"><h1>DIETGAR</h1><p class="mut">La conexión tarda más de lo normal.</p><button class="pri" data-a="skip">Continuar sin nube</button></div>'}},12000);
- col.onSnapshot(snap=>{clearTimeout(tmo);let ch=false;
-  snap.docs.forEach(ds=>{if(ds.metadata.hasPendingWrites)return;const id=ds.id,{u,...rest}=ds.data()||{};if(dirty[id])return;
-   if(cs(rest)===lastS[id])return;
-   if(first&&pristine0){applyDoc(id,rest);lastS[id]=cs(parts()[id]||rest)}else if(!synced&&first){applyDoc(id,mergeIn(id,rest));dirty[id]=1}else{applyDoc(id,rest);lastS[id]=cs(parts()[id]||rest)}ch=true});
-  first=false;if(ch){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}softRender()}
-  ready();checkOb();markDirty();clearTimeout(pushT);pushT=setTimeout(push,200)},()=>{setSt("📴 Sin conexión con la nube");diag.why="No hay conexión con la nube.";ready();checkOb()})}
-
-/* ---------- AMIGOS ---------- */
-async function renderFriends(){const box=$("fbox");if(!box)return;
- $("mycode").value=UID||"Disponible al abrir la app con sesión de Claude";
- $("shareBtn").className="chip"+(S.share?" on":"");$("shareBtn").textContent=S.share?"✅ Compartiendo mi progreso":"⬜ Compartir mi progreso";
- if(DB){S.friends.forEach(id=>{if(!fSubs[id])fSubs[id]=DB.doc("pub/"+id).onSnapshot(s=>{FR[id]=s.exists?s.data():null;renderFriends()},()=>{FR[id]=null})});
-  Object.keys(fSubs).forEach(id=>{if(!S.friends.includes(id)){fSubs[id]();delete fSubs[id]}})}
- let ps={};try{const u=await claude.use("user");if(u&&S.friends.length)ps=await u.profiles(S.friends)}catch(e){}
- box.innerHTML=S.friends.length?S.friends.map((id,i)=>{const f=FR[id],n=(ps[id]&&ps[id].name)||"Amigo "+(i+1);
-  return `<div class="item" style="display:block"><div class="row sp"><div class="row">${imgOf(f)}<b>${esc((f&&f.n)||n)}</b></div><button data-a="fdel" data-v="${i}">✕</button></div>${f?`<div class="g2" style="margin-top:8px"><div>📲 Uso: <b>${+f.us||0}</b> d</div><div>🎯 En rango: <b>${+f.rg||0}</b> d</div><div>🏋️ Entrenos 7 d: <b>${+f.tr||0}</b></div><div>🔥 Hoy: <b>${+f.kp||0}%</b> kcal</div><div>🥩 Prot: <b>${+f.pp||0}/${+f.pg||0}</b> g</div><div>✅ Prot. cubierta 7 d: <b>${+f.pd||0}</b></div></div><div class="tag" style="margin-top:4px">Actualizado ${esc(String(f.d||""))}</div>`:`<div class="mut">Aún no comparte su progreso.</div>`}</div>`}).join(""):'<p class="mut">Aún no tienes amigos añadidos.</p>'}
-
 /* ---------- COPIA ---------- */
 async function backup(){try{await saveFile("dietgar-copia-"+iso(new Date())+".json",JSON.stringify(S),"application/json");$("bakst").textContent="✅ Copia guardada"}catch(e){$("bakst").textContent="No se pudo guardar la copia."}}
-$("rfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!r.days||!r.plan)throw 0;S=norm(r);lastS={};save();softRender();$("bakst").textContent="✅ Copia restaurada"}catch(x){$("bakst").textContent="Archivo no válido."}e.target.value=""};
+$("rfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!r.days||!r.plan)throw 0;S=norm(r);save();markUse();render();renderPlan();$("bakst").textContent="✅ Copia restaurada"}catch(x){$("bakst").textContent="Archivo no válido."}e.target.value=""};
 
 /* ---------- PERFIL, PESO Y ONBOARDING ---------- */
 const NTD={3:[0,2,4],4:[0,1,2,3],5:[0,1,2,3,4],6:[0,1,2,3,4,5]},fmtD=s=>new Date(s+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-const okPh=s=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s||""),imgOf=f=>f&&okPh(f.ph)?`<img class="sm" src="${f.ph}" alt="">`:"";
+const okPh=s=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s||"");
 let W=null;
-function goTab(t){document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("on"));const nb=document.querySelector(`nav [data-t="${t}"]`);if(nb)nb.classList.add("on");$("t-"+t).classList.add("on");scrollTo(0,0);render();renderPlan();renderFriends()}
+function goTab(t){document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("on"));const nb=document.querySelector(`nav [data-t="${t}"]`);if(nb)nb.classList.add("on");$("t-"+t).classList.add("on");scrollTo(0,0);render();renderPlan()}
 function weighDue(){const ds=Object.keys(S.wlog).sort(),td=iso(new Date()),w=+S.prof.wday||0;
  if(!ds.length)return "Aún no te has pesado: hazlo en ayunas, recién levantado.";
  const last=ds[ds.length-1],dd=Math.round((new Date(td)-new Date(last))/864e5);
@@ -438,7 +345,7 @@ function calc(d,g){const w=+d.w,b=10*w+6.25*(+d.h)-5*(+d.age)+(d.sex==="m"?5:-16
  const mk=kk=>{const p=Math.round(w*pr),f=Math.round(kk*.25/9);return{k:kk,p,f,c:Math.max(0,Math.round((kk-p*4-f*9)/4))}};
  return{b:Math.round(b),td:Math.round(td),train:mk(k),rest:mk(Math.round(k*{vol:.92,man:.92,def:.95}[g]/50)*50)}}
 const profOK=()=>S.prof.name&&+S.prof.age&&+S.prof.h&&+S.prof.w;
-function checkOb(){if(S.ob||profOK()){if(!S.ob){S.ob=true;save()}if(loadOn){loadOn=false;$("ob").classList.remove("on")}if(W&&W.mand){$("ob").classList.remove("on");W=null}return}loadOn=false;if(!W)wiz(0,true)}
+function checkOb(){if(S.ob||profOK()){if(!S.ob){S.ob=true;save()}if(W&&W.mand){$("ob").classList.remove("on");W=null}return}if(!W)wiz(0,true)}
 function wiz(step,mand){const p=S.prof;W={step,mand,d:{name:p.name||"",sex:p.sex||"m",age:p.age||"",h:p.h||"",w:p.w||lastW()||"",act:p.act||"1.55",goal:p.goal||"vol",nt:S.plan[0]?Math.min(6,Math.max(3,S.plan[0].d.length)):4,rt:"keep"}};$("ob").classList.add("on");wrender()}
 function wread(){const g=id=>$(id)?$(id).value:"",d=W.d;d.name=g("w_name").trim();d.sex=g("w_sex")||d.sex;d.age=g("w_age");d.h=g("w_h");d.w=g("w_w");d.act=g("w_act")||d.act;d.nt=+g("w_nt")||d.nt;if($("w_rt"))d.rt=g("w_rt")}
 function wstep(dir){if(W.step===0&&dir>0)W.step=1;
@@ -448,9 +355,9 @@ function wstep(dir){if(W.step===0&&dir>0)W.step=1;
 const so=(o,v)=>o.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?"selected":""}>${x[1]}</option>`).join("");
 function wrender(err){const d=W.d,box=$("obc"),close=W.mand?"":'<button data-a="wclose" aria-label="Cerrar">✕</button>';let h="";
  if(W.step===0)h=`<div class="row sp"><h1>Bienvenido a DIETGAR</h1>${close}</div><p class="mut">Tu dieta y tu entrenamiento en un solo sitio. Así funciona:</p>
- <div class="card">${[["📅 Hoy","Registra comidas (texto, voz o foto), agua y suplementos."],["🏋️ Entreno","Tu rutina por días, series, marca anterior y descansos."],["📈 Progreso","Peso semanal y calendario de rachas."],["🧠 Coach","Avisos y consejos con fuentes científicas."],["👥 Amigos","Compara rachas y entrenos."],["⚙️ Plan","Tus calorías, macros y suplementos."]].map(x=>`<div class="item"><b>${x[0]}</b><span class="mut" style="text-align:right">${x[1]}</span></div>`).join("")}</div>
+ <div class="card">${[["📅 Hoy","Comidas, agua y suplementos."],["🏋️ Entreno","Rutina, series y descansos."],["📈 Progreso","Peso y rachas."],["🧠 Coach","Avisos sobre tu día y tu rutina."],["⚙️ Plan","Calorías, macros y suplementos."]].map(x=>`<div class="item"><b>${x[0]}</b><span class="mut" style="text-align:right">${x[1]}</span></div>`).join("")}</div>
  <div class="card"><b>🎯 Opciones de dieta</b><p><b>💪 Volumen:</b> +10 % sobre tu gasto, para ganar músculo con poca grasa.</p><p><b>⚖️ Mantener:</b> tu gasto estimado.</p><p><b>🔥 Definición:</b> −20 %, para perder grasa conservando músculo.</p><p class="mut">Tendrás dos tipos de día (entreno y descanso) repartidos en 5 comidas. Todo se puede editar después. Pésate una vez por semana, en ayunas.</p></div>
- ${DB?"":'<div class="adv w">⚠️ Sin nube en este dispositivo: tus datos se guardarán solo aquí.</div>'}<button class="pri" data-a="wnext" style="width:100%">Empezar ›</button>`;
+ <button class="pri" data-a="wnext" style="width:100%">Empezar ›</button>`;
  else if(W.step===1)h=`<div class="row sp"><h1>Tus datos</h1>${close}</div><p class="mut">Con ellos calculamos tu dieta.</p>
  <div class="card"><label>Nombre</label><input id="w_name" value="${esc(d.name)}" maxlength="40">
  <div class="g2" style="margin-top:8px"><div><label>Sexo</label><select id="w_sex">${so([["m","Hombre"],["f","Mujer"]],d.sex)}</select></div><div><label>Edad</label><input id="w_age" type="number" inputmode="numeric" value="${esc(d.age)}"></div></div>
@@ -472,7 +379,7 @@ function wapply(keep){const d=W.d,c=calc(d,d.goal),tr=NTD[d.nt]||NTD[4];
  if(!Object.keys(S.wlog).length)S.wlog[iso(new Date())]=+d.w;
  if(!keep)S.plan=[{n:"Días de entreno",d:tr,...c.train,sl:[20,15,25,18,22]},{n:"Días de descanso",d:[0,1,2,3,4,5,6].filter(x=>!tr.includes(x)),...c.rest,sl:[22,18,25,15,20]}];
  if(W.mand&&d.rt==="empty")S.rt=[{n:"Día 1",dow:0,ex:[]}];
- planLog(keep?"Mantuvo sus planes":`Plan calculado: ${c.train.k} kcal entreno · ${c.rest.k} descanso`,"w");S.ob=true;rtI=null;W=null;$("ob").classList.remove("on");save();render();renderPlan();renderFriends()}
+ planLog(keep?"Mantuvo sus planes":`Plan calculado: ${c.train.k} kcal entreno · ${c.rest.k} descanso`,"w");S.ob=true;rtI=null;W=null;$("ob").classList.remove("on");save();render();renderPlan()}
 
 /* ---------- ATAJOS Y EXTRAS ---------- */
 const addD=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)};
@@ -502,19 +409,9 @@ async function ics(){const w=+S.prof.wday||0,by=["MO","TU","WE","TH","FR","SA","
  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DIETGAR//ES","BEGIN:VEVENT","UID:dietgar-pesaje@dietgar","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+ds+"T070000","DTEND:"+ds+"T071500","RRULE:FREQ=WEEKLY;BYDAY="+by,"SUMMARY:Pesarme en ayunas (DIETGAR)","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Pesarme en ayunas","TRIGGER:PT0S","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
  try{await saveFile("dietgar-pesaje.ics",t,"text/calendar");$("profst").textContent="✅ Recordatorio descargado: ábrelo para añadirlo al calendario."}catch(e){$("profst").textContent="No se pudo descargar el recordatorio."}}
 
-let syncReady=false,loadOn=false,diag={ls:false,why:""};
-function lsTest(){try{localStorage.setItem(KEY+"T","1");const ok=localStorage.getItem(KEY+"T")==="1";localStorage.removeItem(KEY+"T");return ok}catch(e){return false}}
-function showLoading(){loadOn=true;$("ob").classList.add("on");$("obc").innerHTML='<div class="card" style="text-align:center;margin-top:30vh"><h1>DIETGAR</h1><p class="mut">Cargando tus datos…</p></div>'}
 function markUse(){const t0=iso(new Date());if(!S.use.includes(t0)){S.use.push(t0);S.use=S.use.slice(-400);save()}renderUse()}
-function ready(){if(syncReady)return;syncReady=true;markUse();renderDiag()}
-function renderDiag(){const el=$("diag");if(!el)return;el.innerHTML=`Este dispositivo: ${diag.ls?"✅ guarda datos":"⚠️ no puede guardar datos"}<br>Nube: ${DB&&UID?"✅ conectada":"⚠️ "+esc(diag.why||"no disponible")}<br><span class="tag">Si falla, descarga una copia de seguridad en Plan.</span>`}
-async function saveFile(name,data,type){let dl=null;try{dl=await claude.use("downloads")}catch(e){}
- if(dl){await dl.save({filename:name,data:new Blob([data],{type})});return}
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
-async function init(){diag.ls=lsTest();if(!S.ob&&!profOK())showLoading();
- try{const u=await claude.use("user");UID=u?await u.id():null;if(!UID)diag.why="No hay sesión de Claude en esta vista.";else{DB=await claude.use("db");if(!DB)diag.why="La nube no está concedida en esta vista."}}catch(e){diag.why=typeof claude==="undefined"?"Versión local: los datos se guardan solo en este navegador.":"La nube no está disponible aquí."}
- if(DB&&UID){setSt("⏳ Conectando…");startSync();renderFriends()}else{setSt("📴 Solo en este dispositivo");ready();checkOb()}renderDiag()}
-render();renderPlan();init();
+async function saveFile(name,data,type){ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+render();renderPlan();markUse();checkOb();
 </script>
 </body>
 </html>
