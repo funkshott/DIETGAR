@@ -180,8 +180,13 @@ let S={v:3,days:{},plan:[{n:"Días de entreno",d:[0,1,2,3],k:2900,p:170,c:375,f:
  {n:"Pierna A",dow:1,ex:[ex("Extensión de rodilla",2,"Cuádriceps"),ex("Peso muerto rumano con mancuerna",3,"Femoral"),ex("Sentadilla Jaca",3,"Cuádriceps"),ex("Aducción de cadera",2,"Aductores"),ex("Elevaciones de talones",3,"Gemelo"),ex("Rueda abdominal",2,"Abdomen")]},
  {n:"Torso B",dow:2,ex:[ex("Curl Bayesian en polea",3,"Bíceps"),ex("Press de hombros con mancuerna",3,"Hombro"),ex("Jalón agarre neutro",3,"Espalda"),ex("Aperturas Pec Deck",2,"Pecho"),ex("Remo unilateral neutro",2,"Espalda"),ex("Elevaciones laterales con mancuerna",2,"Hombro"),ex("Extensión de tríceps unilateral",2,"Tríceps")]},
  {n:"Pierna B",dow:3,ex:[ex("Curl femoral sentado",3,"Femoral"),ex("Hip Thrust",3,"Glúteo"),ex("Extensión de rodilla",2,"Cuádriceps"),ex("Abducción de cadera",2,"Glúteo"),ex("Elevaciones de talones",2,"Gemelo"),ex("Crunch en polea",2,"Abdomen")]}]};
-try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.days){if(r.v===3)S=r;else S.days=r.days}}catch(e){}
-S.friends=S.friends||[];S.use=S.use||[];S.share=!!S.share;S.ob=!!S.ob;S.wnote=S.wnote||{};S.fat=S.fat||{};S.plog=S.plog||[];
+const DEF=JSON.stringify(S),isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
+function norm(r){const d=JSON.parse(DEF);if(!isO(r))return d;const o={...d,...r,v:3};o.prof={...d.prof,...(isO(r.prof)?r.prof:{})};
+ ["days","wlog","water","wnote","fat","supLog","log"].forEach(k=>{if(!isO(o[k]))o[k]={}});["friends","use","plog","sup","fav","shop"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=d[k]});
+ o.plan=(Array.isArray(o.plan)&&o.plan.length?o.plan:d.plan).map(p=>({...p,d:Array.isArray(p.d)?p.d:[],sl:Array.isArray(p.sl)&&p.sl.length===5?p.sl:[20,15,25,18,22]}));
+ o.rt=Array.isArray(o.rt)?o.rt.map(x=>({...x,ex:Array.isArray(x.ex)?x.ex:[]})):d.rt;o.share=!!o.share;o.ob=!!o.ob;return o}
+try{S=norm(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const $=id=>document.getElementById(id);
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -234,7 +239,7 @@ function renderRt(){
 function renderProg(){
   renderWeight();
   let h="",st=0,ok=true;
-  for(let i=27;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const s=iso(d),t=sum(S.days[s]||[]),g=planOf(s).k,r=t.k/g,c=t.k===0?"":(r>=.9&&r<=1.1?"g":"y");h+=`<i class="${c}" title="${s}"></i>`}
+  for(let i=27;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const s=iso(d),t=sum(S.days[s]||[]),g=planOf(s).k||1,r=t.k/g,c=t.k===0?"":(r>=.9&&r<=1.1?"g":"y");h+=`<i class="${c}" title="${s}"></i>`}
   st=rangeStreak();
   $("cal").innerHTML=h;$("streak").innerHTML=`<b>${st}</b> día${st===1?"":"s"} seguidos en rango · 📲 <b>${useStreak()}</b> usando la app`;
 }
@@ -298,9 +303,9 @@ document.addEventListener("click",e=>{
    prev:()=>shift(-1),next:()=>shift(1),
    w:()=>{S.water[day]=Math.max(0,(S.water[day]||0)+ +v)},
    sup:()=>{const l=S.supLog[day]||(S.supLog[day]=[]),i=l.indexOf(v);i<0?l.push(v):l.splice(i,1)},
-   del:()=>{const i=+v,x=items().splice(i,1)[0];toast("Comida eliminada",()=>{items().splice(i,0,x);save();render()})},
+   del:()=>{const L=items(),i=+v,x=L.splice(i,1)[0];toast("Comida eliminada",()=>{L.splice(i,0,x);save();render()})},
    add:()=>{const n=$("n").value.trim();if(!n){$("n").focus();return}items().push({n,k:num($("k").value),p:num($("p").value),c:num($("c").value),f:num($("f").value),m:+$("slot").value});["n","k","p","c","f","desc"].forEach(i=>$(i).value="");$("aistat").textContent=""},
-   favsave:()=>{const n=$("n").value.trim();if(!n)return;S.fav.push({n,k:num($("k").value),p:num($("p").value),c:num($("c").value),f:num($("f").value)});$("aistat").textContent="⭐ Guardado en favoritos"},
+   favsave:()=>{const n=$("n").value.trim();if(!n)return;S.fav=S.fav.filter(f=>f.n!==n);S.fav.push({n,k:num($("k").value),p:num($("p").value),c:num($("c").value),f:num($("f").value)});$("aistat").textContent="⭐ Guardado en favoritos"},
    fav:()=>{const f=S.fav[+v];items().push({...f,m:+$("slot").value})},
    rd:()=>{rtI=+v},edit:()=>{edit=!edit},
    exdel:()=>curRt().ex.splice(+v,1),dayadd:()=>{const n=$("dn").value.trim();if(!n)return 1;S.rt.push({n,dow:+$("dw").value,ex:[]});rtI=S.rt.length-1},daydel:()=>{curRt();if(S.rt.length>1){S.rt.splice(rtI,1);rtI=0}},
@@ -308,7 +313,7 @@ document.addEventListener("click",e=>{
    tm:()=>{clearInterval(tI);if(+v){tEnd=Date.now()+v*1000;tI=setInterval(tick,250);tick()}else{tEnd=0;$("tm").textContent="0:00"}return 1},
    wadd:()=>{const k=num($("wn").value),d=$("wdt").value||iso(new Date());if(k>=30&&k<=300){S.wlog[d]=k;const nt=$("wnt").value.trim().slice(0,80);if(nt)S.wnote[d]=nt;else delete S.wnote[d];$("wnt").value="";const ds=Object.keys(S.wlog).sort();if(d===ds[ds.length-1])S.prof.w=k;$("wn").value=""}else{$("wn").focus();return 1}},wdel:()=>{const k=v,val=S.wlog[k],nt=S.wnote[k];delete S.wlog[k];delete S.wnote[k];const ds=Object.keys(S.wlog).sort();if(ds.length)S.prof.w=S.wlog[ds[ds.length-1]];toast("Pesaje eliminado",()=>{S.wlog[k]=val;if(nt)S.wnote[k]=nt;const d2=Object.keys(S.wlog).sort();S.prof.w=S.wlog[d2[d2.length-1]];save();render()})},undo:()=>{const t=$("toast");if(t._u)t._u();t._u=null;t.style.display="none";return 1},
    rec:()=>{const x=RC[+v];if(x)items().push({n:x.n,k:x.k,p:x.p,c:x.c,f:x.f,m:+$("slot").value})},
-   copyy:()=>{const y=S.days[addD(day,-1)]||[],n=y.length;if(!n){toast("Ayer no hay comidas");return 1}y.forEach(x=>items().push({...x}));toast("Copiadas "+n+" comidas",()=>{items().splice(-n,n);save();render()})},
+   copyy:()=>{const y=S.days[addD(day,-1)]||[],n=y.length;if(!n){toast("Ayer no hay comidas");return 1}const L=items();y.forEach(x=>L.push({...x}));toast("Copiadas "+n+" comidas",()=>{L.splice(-n,n);save();render()})},
    hide:()=>{const a=ADV[+v];if(a){const td=iso(new Date()),H=hidMap(),o={};o[td]=[...(H[td]||[]),a.x];try{localStorage.setItem(KEY+"H",JSON.stringify(o))}catch(e){}}renderAdv();return 1},
    adj:()=>{const n=+v;S.plan.forEach(p=>{p.k=Math.max(1200,p.k+n);p.c=Math.max(0,p.c+Math.round(n/4))});planLog("Ajuste por evolución del peso: "+(n>0?"+":"")+n+" kcal","adj");toast("Plan ajustado "+(n>0?"+":"")+n+" kcal")},
    fat:()=>{S.fat[day]=S.fat[day]===+v?0:+v},
@@ -358,7 +363,7 @@ function ai(k){const pl=planOf(day),t=tot(),pr=S.prof,v=volume(),out=$(k==="shop
  sample(P,{cache:false,onText:({text})=>{out.textContent=text}}).catch(e=>out.textContent=err(e))}
 /* ---------- RACHAS ---------- */
 const useStreak=()=>{const u=new Set(S.use);let n=0;const d=new Date();if(!u.has(iso(d)))d.setDate(d.getDate()-1);while(u.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n};
-const rangeStreak=()=>{let n=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);const s=iso(d),r=sum(S.days[s]||[]).k/planOf(s).k;if(r>=.9&&r<=1.1)n++;else if(i>0)break}return n};
+const rangeStreak=()=>{let n=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);const s=iso(d),r=sum(S.days[s]||[]).k/(planOf(s).k||1);if(r>=.9&&r<=1.1)n++;else if(i>0)break}return n};
 const trainings7=()=>{let n=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const L=S.log[iso(d)];if(L&&Object.values(L).some(a=>a.some(x=>x&&(x[0]||x[1]))))n++}return n};
 function renderUse(){const n=useStreak();$("usebar").innerHTML=`${S.prof.name?`<span class="mut">Hola, ${esc(S.prof.name.split(" ")[0])} · </span>`:""}<span class="pill">🔥 ${n} día${n===1?"":"s"} seguidos usando la app</span>`}
 
@@ -412,7 +417,7 @@ async function renderFriends(){const box=$("fbox");if(!box)return;
 
 /* ---------- COPIA ---------- */
 async function backup(){try{await saveFile("dietgar-copia-"+iso(new Date())+".json",JSON.stringify(S),"application/json");$("bakst").textContent="✅ Copia guardada"}catch(e){$("bakst").textContent="No se pudo guardar la copia."}}
-$("rfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!r.days||!r.plan)throw 0;Object.assign(S,r);S.friends=S.friends||[];S.use=S.use||[];lastS={};save();softRender();$("bakst").textContent="✅ Copia restaurada"}catch(x){$("bakst").textContent="Archivo no válido."}e.target.value=""};
+$("rfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!r.days||!r.plan)throw 0;S=norm(r);lastS={};save();softRender();$("bakst").textContent="✅ Copia restaurada"}catch(x){$("bakst").textContent="Archivo no válido."}e.target.value=""};
 
 /* ---------- PERFIL, PESO Y ONBOARDING ---------- */
 const NTD={3:[0,2,4],4:[0,1,2,3],5:[0,1,2,3,4],6:[0,1,2,3,4,5]},fmtD=s=>new Date(s+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
