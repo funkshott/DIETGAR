@@ -1,6 +1,6 @@
-# DIETGAR
+# Dietfg
 
-App personal de dieta y entrenamiento. Una sola página (`index.html`), sin servidor ni dependencias.
+App personal de dieta y entrenamiento (antes DIETGAR; incluye lo que tenía Brote). Una sola página (`index.html`), sin servidor ni dependencias.
 
 Web: https://funkshott.github.io/DIETGAR/ (se publica sola al actualizar la rama `main`).
 
