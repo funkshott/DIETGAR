@@ -1,22 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brote · diario de comidas</title>
-<meta name="description" content="Brote: registra lo que comes, tus macros, agua y ejercicio. Datos en tu dispositivo.">
-<meta name="theme-color" content="#3E8E5A">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icono.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261211">
-</head>
-<body>
-<div id="app"><noscript><div class="wrap"><h1>Brote</h1><p>Brote necesita JavaScript activado para funcionar.</p></div></noscript></div>
-<div id="hoja"></div>
-<script src="alimentos.js?v=20261211" defer></script>
-<script src="app.js?v=20261211" defer></script>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dietfg</title><meta http-equiv="refresh" content="0; url=../">
+<script>
+// Brote se ha unido a Dietfg: quita su servicio sin conexión y lleva a la app.
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope.indexOf('/brote/')>0)r.unregister()})});
+if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('brote-')===0)caches.delete(k)})});
+location.replace('../');
+</script></head>
+<body style="font-family:system-ui;background:#0A0F1A;color:#EEF1F6;padding:24px"><p>Brote ahora es parte de <a href="../" style="color:#8EA8FF">Dietfg</a>.</p></body></html>
