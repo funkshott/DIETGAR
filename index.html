@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dietfg</title>
 <meta name="theme-color" content="#0A0F1A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -144,7 +147,7 @@ html[data-theme="light"] .mpill,html[data-theme="light"] button.en.on{color:#0E1
       <button data-a="next" aria-label="Día siguiente">›</button></div></div>
 
   <section class="tab on" id="t-inicio">
-    <div id="wbanner"></div><div id="wrep"></div>
+    <div class="card" id="bakwarn" style="display:none"></div><div id="wbanner"></div><div id="wrep"></div>
     <div class="card" id="summary"></div>
     <div class="card" id="cierra"></div>
     <div class="card" id="water"></div>
@@ -259,7 +262,7 @@ html[data-theme="light"] .mpill,html[data-theme="light"] button.en.on{color:#0E1
     <div class="card"><strong>Más</strong><div class="row wrap" style="margin-top:10px"><button data-a="goplan">Plan y ajustes</button></div></div>
     <div class="card"><strong>Deportes</strong><div id="spl" style="margin-top:8px"></div><div class="row" style="margin-top:10px"><select id="spnew" aria-label="Añadir deporte"><option value="gym">Gimnasio (fuerza)</option><option value="run">Correr</option><option value="bike">Ciclismo</option><option value="swim">Natación</option><option value="walk">Caminar y senderismo</option><option value="team">Deporte de equipo</option><option value="racket">Pádel, tenis y raqueta</option><option value="combat">Boxeo y artes marciales</option><option value="yoga">Yoga, pilates y movilidad</option><option value="other">Otro deporte</option></select><button class="pri" data-a="spadd">Añadir</button></div></div>
     <div class="card"><strong>Ajuste de calorías</strong><div id="adjc" style="margin-top:8px"></div></div>
-    <div class="card"><strong>Privacidad y datos</strong><div class="mut" style="margin-top:6px">Se guardan tu perfil, comidas, peso, medidas, entrenos, suplementos y ajustes. Las fotos de progreso se quedan solo en este dispositivo. Todo se guarda solo en este navegador: no se envía a ningún servidor. Las calorías calculadas a partir de una foto o de IA son estimaciones, no mediciones.</div><div class="row wrap" style="margin-top:10px"><button data-a="bak">Descargar mis datos (JSON)</button><button data-a="csv">Exportar CSV</button><button data-a="wipe">Borrar todos mis datos</button></div></div>
+    <div class="card"><strong>Privacidad y datos</strong><div class="mut" style="margin-top:6px">Se guardan tu perfil, comidas, peso, medidas, entrenos, suplementos y ajustes. Las fotos de progreso se quedan solo en este dispositivo. Todo se guarda solo en este navegador: no se envía a ningún servidor. Las calorías calculadas a partir de una foto o de IA son estimaciones, no mediciones.</div><div class="row wrap" style="margin-top:10px"><button data-a="bak">Descargar mis datos (JSON)</button><button data-a="rst">Importar copia</button><button data-a="csv">Exportar CSV</button><button data-a="wipe">Borrar todos mis datos</button></div></div>
     <div class="card"><strong>Ayuda</strong><div class="row wrap" style="margin-top:8px"><button data-a="guide">Guía</button><button data-a="ics">Recordatorio de pesaje</button><button class="pri" data-a="wiz">Recalcular mi dieta</button></div></div>
   </section>
 
@@ -275,7 +278,7 @@ html[data-theme="light"] .mpill,html[data-theme="light"] button.en.on{color:#0E1
       <div id="shop" style="margin-top:6px"></div>
       <div class="row" style="margin-top:8px"><input id="shopn" placeholder="Añadir producto"><button data-a="shopadd">Añadir</button></div></div>
     <div class="card" id="xiacard"></div>
-    <div class="card"><strong>Copia de seguridad</strong><div class="row wrap" style="margin-top:8px"><button data-a="bak">Descargar copia</button><button data-a="csv">Exportar CSV</button><button data-a="rst">Restaurar</button><input type="file" id="rfile" accept="application/json,.json" hidden></div><div class="tag" id="bakst"></div></div>
+    <div class="card"><strong>Copia de seguridad</strong><div class="row wrap" style="margin-top:8px"><button data-a="bak">Descargar copia</button><button data-a="csv">Exportar CSV</button><button data-a="rst">Importar copia</button><input type="file" id="rfile" accept="application/json,.json" hidden></div><div class="tag" id="bakst"></div></div>
   </section>
 </main>
 
@@ -526,8 +529,52 @@ const trainings7=()=>{let n=0;for(let i=0;i<7;i++)if(trained(iso(new Date(Date.n
 function renderUse(){const n=useStreak();$("usebar").innerHTML=`${S.prof.name?`<span class="mut">Hola, ${esc(S.prof.name.split(" ")[0])} · </span>`:""}<span class="pill">${n} día${n===1?"":"s"} seguidos usando la app</span>`}
 
 /* ---------- COPIA ---------- */
-async function backup(){try{await saveFile("dietfg-copia-"+iso(new Date())+".json",JSON.stringify(S),"application/json");$("bakst").textContent="Copia guardada"}catch(e){$("bakst").textContent="No se pudo guardar la copia."}}
-$("rfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!r.days||!r.plan)throw 0;S=migrate(r);save();markUse();render();renderPlan();$("bakst").textContent="Copia restaurada"}catch(x){$("bakst").textContent="Archivo no válido."}e.target.value=""};
+async function backup(){const name="dietfg-copia-"+iso(new Date())+".json",data=JSON.stringify(S),st=$("bakst");
+ try{let f=null;try{f=new File([data],name,{type:"application/json"})}catch(e){}
+  if(f&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Copia de Dietfg"})}else await saveFile(name,data,"application/json");
+  bakMark();if(st)st.textContent="Copia guardada";toast("Copia guardada")}
+ catch(e){if(e&&e.name==="AbortError")return;if(st)st.textContent="No se pudo guardar la copia."}}
+function bakMark(){try{localStorage.setItem(KEY+".lastbak",iso(new Date()))}catch(e){}renderBakWarn()}
+/* Valida una copia: devuelve el estado migrado o un texto de error. */
+function bakCheck(r){if(!r||typeof r!=="object"||Array.isArray(r))return"No es una copia de Dietfg.";
+ if(!r.days||typeof r.days!=="object"||Array.isArray(r.days)||!Array.isArray(r.plan)||!r.plan.length)return"Faltan comidas o plan: no es una copia de Dietfg.";
+ if(!r.plan.every(p=>p&&typeof p==="object"&&isFinite(+p.k)))return"El plan de la copia está dañado.";
+ for(const k of ["prof","wlog","water","log","supLog","mood","rec","prods","meas"])if(r[k]!==undefined&&(typeof r[k]!=="object"||r[k]===null||Array.isArray(r[k])))return"La copia está dañada ("+k+").";
+ for(const k of ["fav","shop","plog","use","rt","sup","sports"])if(r[k]!==undefined&&!Array.isArray(r[k]))return"La copia está dañada ("+k+").";
+ if(Object.values(r.days).some(v=>!Array.isArray(v)))return"Las comidas de la copia están dañadas.";
+ delete r[""];return migrate(r)}
+function bakStats(o){const ds=Object.keys(o.days||{}).filter(d=>(o.days[d]||[]).length).sort();return{d:ds.length,ini:ds[0]||"",fin:ds[ds.length-1]||"",w:Object.keys(o.wlog||{}).length,e:Object.keys(o.log||{}).length,n:(o.prof&&o.prof.name)||""}}
+/* Fusión: no borra nada. En conflicto gana este dispositivo; listas se unen sin repetir. */
+const BKEEP=["v","prof","plan","rt","rplan","sports","menu","share","friends"];
+function mergeVal(a,b){if(b===undefined||b===null)return a;if(a===undefined||a===null||a==="")return JSON.parse(JSON.stringify(b));
+ if(Array.isArray(a)&&Array.isArray(b)){if(a.some(Array.isArray)||b.some(Array.isArray))return a;const c={};a.forEach(x=>{const k=JSON.stringify(x);c[k]=(c[k]||0)+1});b.forEach(x=>{const k=JSON.stringify(x);if(c[k])c[k]--;else a.push(JSON.parse(k))});return a}
+ if(typeof a==="object"&&typeof b==="object"&&!Array.isArray(a)&&!Array.isArray(b)){Object.keys(b).forEach(k=>{a[k]=mergeVal(a[k],b[k])});return a}return a}
+function bakMerge(cur,imp){const o=JSON.parse(JSON.stringify(cur));Object.keys(imp).forEach(k=>{if(BKEEP.includes(k)){if(k==="prof")o.prof=mergeVal(o.prof||{},imp.prof);else if(o[k]===undefined)o[k]=imp[k];return}o[k]=mergeVal(o[k],imp[k])});
+ o.ob=!!(cur.ob||imp.ob);o.use=[...new Set(o.use||[])].sort().slice(-400);return o}
+let BK=null;
+function bakApply(mode){if(!BK)return;const old=JSON.stringify(S);try{localStorage.setItem(KEY+".pre",JSON.stringify({d:iso(new Date()),j:old}))}catch(e){}
+ S=migrate(mode==="rep"?BK.r:bakMerge(S,BK.r));BK=null;bakClose();save();markUse();render();renderPlan();checkOb();renderDiag();
+ const m=mode==="rep"?"Copia restaurada":"Copia fusionada";if($("bakst"))$("bakst").textContent=m;toast(m,()=>{S=JSON.parse(old);save();render();renderPlan()})}
+function bakClose(){const o=$("bkov");if(o)o.remove()}
+function bakAsk(r,fn){const a=bakStats(S),b=bakStats(r),fd=d=>d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(2,4),rg=x=>x.d?` (${fd(x.ini)} a ${fd(x.fin)})`:"";BK={r};bakClose();const o=document.createElement("div");o.id="bkov";o.className="xov";
+ o.innerHTML=`<div class="in" role="dialog" aria-modal="true" aria-labelledby="bkt"><div class="row sp"><h3 id="bkt" style="font-size:1.15rem">Importar copia</h3><button data-bk="no" aria-label="Cerrar">✕</button></div>
+ <div class="tag" style="margin-top:4px">${esc(fn)}</div>
+ <div style="margin-top:10px;display:grid;gap:8px">${[["Copia",b],["Este dispositivo",a]].map(([t,x])=>`<div class="item" style="display:block"><b>${t}</b><div class="mut">${x.d} días con comidas${rg(x)} · ${x.w} pesajes · ${x.e} entrenos</div></div>`).join("")}</div>
+ <button class="pri" data-bk="mer" style="width:100%;margin-top:12px">Fusionar</button><div class="tag" style="margin-top:4px">Suma lo que falte. Si un dato existe en los dos, se queda el de este dispositivo. Perfil, plan y rutinas no cambian.</div>
+ <button data-bk="rep" style="width:100%;margin-top:12px">Reemplazar todo</button><div class="tag" style="margin-top:4px">Sustituye todos los datos de este dispositivo por la copia.</div>
+ <button data-bk="no" style="width:100%;margin-top:12px">Cancelar</button><div class="tag" style="margin-top:8px">Antes de cambiar nada se guarda tu estado actual: puedes deshacer o usar «Restaurar copia anterior».</div></div>`;
+ document.body.appendChild(o);o.querySelector("[data-bk=mer]").focus()}
+document.addEventListener("click",e=>{if(e.target.id==="bkov"){BK=null;bakClose();return}const b=e.target.closest("[data-bk]");if(!b)return;const k=b.dataset.bk;
+ if(k==="no"){BK=null;bakClose();return}if(k==="mer"||k==="rep"){if(k==="rep"&&!confirm("¿Reemplazar todos los datos de este dispositivo por la copia?"))return;bakApply(k)}
+ if(k==="snz"){try{localStorage.setItem(KEY+".baksnz",iso(new Date(Date.now()+3*864e5)))}catch(x){}renderBakWarn()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("bkov")){BK=null;bakClose()}});
+$("rfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const st=$("bakst"),err=m=>{if(st)st.textContent=m;toast(m)};
+ if(f.size>30e6)return err("Archivo demasiado grande.");let r;try{r=JSON.parse(await f.text())}catch(x){return err("Archivo no válido: no es JSON.")}
+ const m=bakCheck(r);if(typeof m==="string")return err(m);if(!m)return err("Archivo no válido.");bakAsk(m,f.name)};
+/* Aviso semanal: sin copia descargada en 7 días */
+function bakDays(){const l=localStorage.getItem(KEY+".lastbak");return l?Math.round((new Date(iso(new Date()))-new Date(l))/864e5):null}
+function renderBakWarn(){const el=$("bakwarn");if(!el)return;let show=false,d=null;try{d=bakDays();const sz=localStorage.getItem(KEY+".baksnz");show=profOK()&&(S.use||[]).length>=3&&(d===null||d>=7)&&!(sz&&sz>iso(new Date()))}catch(e){}
+ el.style.display=show?"":"none";if(show)el.innerHTML=`<strong>${d===null?"Aún no tienes copia de tus datos":"Última copia hace "+d+" días"}</strong><div class="mut" style="margin-top:4px">Tus datos solo están en este dispositivo. Guarda una copia en Drive, iCloud o el ordenador.</div><div class="row wrap" style="margin-top:10px"><button class="pri" data-a="bak">Descargar copia</button><button data-bk="snz">Recordar en 3 días</button></div>`}
 
 /* ---------- PERFIL, PESO Y ONBOARDING ---------- */
 const NTD={3:[0,2,4],4:[0,1,2,3],5:[0,1,2,3,4],6:[0,1,2,3,4,5]},fmtD=s=>new Date(s+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -1337,11 +1384,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&X)cierra()});
 document.addEventListener("click",e=>{if(e.target.id==="xov")cierra()});
 
 /* ---------- enganche con el pintado de la app ---------- */
-const _render=render;render=function(){_render.apply(this,arguments);try{renderCierra();renderRecal();renderIAResumen();renderIACard()}catch(err){console.warn(err)}};
+const _render=render;render=function(){_render.apply(this,arguments);try{renderCierra();renderRecal();renderBakWarn();renderIAResumen();renderIACard()}catch(err){console.warn(err)}};
 render();
 window.__dietfg={sugerir,recal,IA};
 })();
 </script>
 
+<script>
+// Instalable y sin conexión (solo en https o localhost)
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
 </body>
 </html>
